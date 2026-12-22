@@ -23,16 +23,16 @@ jobs:
           distribution: 'temurin'
           java-version: 17
 
-      - name: Установить зависимости
-        run: npm install --force
+      - name: Установить и выровнять зависимости
+        run: |
+          npm install --legacy-peer-deps
+          npx expo install --fix -- --legacy-peer-deps
 
       - name: Сгенерировать Android-проект
         run: CI=1 npx expo prebuild --platform android
 
-
       - name: Собрать APK
         run: |
-          head -n 25 android/app/build.gradle
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
