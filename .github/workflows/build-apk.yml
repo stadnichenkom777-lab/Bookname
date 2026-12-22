@@ -32,6 +32,9 @@ jobs:
           npm install --legacy-peer-deps
           npx expo install expo expo-constants expo-asset expo-font -- --legacy-peer-deps
 
+      - name: Проверить упаковку JS-кода
+        run: npx expo export --platform android
+
       - name: Сгенерировать Android-проект
         run: CI=1 npx expo prebuild --platform android --clean
 
