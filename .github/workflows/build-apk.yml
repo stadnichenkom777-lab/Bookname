@@ -23,8 +23,12 @@ jobs:
           distribution: 'temurin'
           java-version: 17
 
-      - name: Установить зависимости и недостающие пакеты Expo
+      - name: Подготовить точку входа и зависимости
         run: |
+          if [ ! -f index.js ] && [ ! -f index.ts ] && [ ! -f index.tsx ]; then
+            printf "import { registerRootComponent } from 'expo';\nimport App from './App';\nregisterRootComponent(App);\n" > index.js
+          fi
+          npm pkg set main="index.js"
           npm install --legacy-peer-deps
           npx expo install expo expo-constants expo-asset expo-font -- --legacy-peer-deps
 
@@ -33,7 +37,6 @@ jobs:
 
       - name: Собрать APK
         run: |
-          nl -ba android/app/build.gradle | head -n 25
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
