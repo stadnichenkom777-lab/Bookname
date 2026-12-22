@@ -24,7 +24,7 @@ jobs:
           java-version: 17
 
       - name: Установить зависимости
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Сгенерировать Android-проект
         run: npx expo prebuild --platform android
