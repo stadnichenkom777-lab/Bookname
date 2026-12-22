@@ -27,7 +27,8 @@ jobs:
         run: npm install --force
 
       - name: Сгенерировать Android-проект
-        run: npx expo prebuild --platform android --no-interactive
+        run: CI=1 npx expo prebuild --platform android
+
 
       - name: Собрать APK
         run: |
