@@ -1,0 +1,76 @@
+{
+  "app_name": "CBZ Reader",
+  "navigation_type": "tabs",
+  "theme_colors": {
+    "primary": "#2B2118",
+    "secondary": "#C9A66B"
+  },
+  "pages": [
+    {
+      "id": "collection",
+      "component_name": "CollectionPage",
+      "title": "Коллекция книг",
+      "description": "Shows a list of named collections (folders) the user created, each expandable to reveal the CBZ books inside it as cover cards with title and page count. A '+' button lets the user create a new collection by typing a name, saved to local device storage (AsyncStorage/FileSystem). Tapping a book cover opens the ReaderPage and loads its pages and audio from the stored CBZ folder structure. Tapping 'Add book to collection' from inside a collection navigates to the AddBookPage. With no collections yet, shows an illustrated empty state inviting the user to create their first collection.",
+      "type": "core"
+    },
+    {
+      "id": "add_book",
+      "component_name": "AddBookPage",
+      "title": "Добавить книгу",
+      "description": "Lets the user build a CBZ book: a 'New CBZ' button creates the internal folder structure (BookBz for the base book, FileBz for dfcbz supplements) using expo-file-system, then expo-document-picker is used to import PNG/JPG pages, WAV voice files, MP3 background audio, and a .txt mapping file in the '001.png_001.wav_001.mp3' format per the app's naming convention. The screen lists imported files per page number and validates the txt mapping, letting the user assign the book to an existing collection. A second 'Add DFCBZ supplement' action imports more pages/audio files into FileBz and merges them into the existing CBZ book, appending new numbered pages. Shows a step-by-step empty state when no files are imported yet. An 'Import CBZ file' button checks the integrity of a .cbz archive, shows a progress bar while scanning and saving offline, then imports it (PNG/JPG pages required; WAV/MP3 optional), reads spice.txt with the full expected page list, and reports counts and sizes per file type; missing pages are listed with an 'Add missing pages' button to fill them manually or in the editor. The screen can also be opened in edit mode for an existing book (opened from the Export/Import tab), and an 'Import DFCBZ file' button validates and unpacks a .dfcbz archive with a progress bar, merging its pages and audio into the current book and filling the page numbers missing from spice.txt.",
+      "type": "core"
+    },
+    {
+      "id": "reader",
+      "component_name": "ReaderPage",
+      "title": "Чтение книги",
+      "description": "Full-screen page viewer that renders the current page image (PNG/JPG) edge to edge, with swipe gestures reversed so swiping left-to-right moves forward (right-to-left reading like a real book). When a page loads, it reads the txt mapping to find its matching WAV voice file and MP3 background track and autoplays both together using expo-audio, stopping them when the page changes. A thin progress bar at top shows current/total pages. On finishing the last page, or exiting while on the last page, if spice.txt lists more pages than the book contains, the reader asks whether to add a DFCBZ supplement and opens the Export/Import tab with the book selected. On exiting (back button or leaving the screen), the current book id, page number and timestamp are saved as a history entry in local storage.",
+      "type": "core"
+    },
+    {
+      "id": "history",
+      "component_name": "HistoryPage",
+      "title": "История чтения",
+      "description": "Lists previously opened books as rows showing cover thumbnail, title, last page read and date, sorted by most recent first, read from local storage history entries. Tapping a row reopens the ReaderPage at the saved page. A swipe-to-delete action removes a history entry. Shows an empty state message when no book has been read yet.",
+      "type": "core"
+    },
+    {
+      "id": "export_import",
+      "component_name": "ExportImportPage",
+      "title": "Экспорт и импорт",
+      "description": "Bottom tab hub for transferring and editing books. Imports a CBZ archive into a chosen collection (or a new 'Импортированные' collection) after an integrity check, showing a progress bar for checking and offline saving plus a report with counts and sizes of PNG/JPEG pages, WAV voice and MP3 background files and spice.txt page status. Imports a DFCBZ supplement into a selected local book with the same verification progress and reports remaining missing pages. Opens the book editor (AddBookPage in edit mode) for new or existing books, including a button to fill missing pages from spice.txt. Lists local books with 'Редактор' and 'CBZ' export buttons; export packs BookBz files into a .cbz archive on the device and offers the system share sheet.",
+      "type": "core"
+    },
+    {
+      "id": "settings",
+      "component_name": "SettingsPage",
+      "title": "Настройки",
+      "description": "Settings tab showing a row 'Политика конфиденциальности' that opens the PrivacyPolicyPage.",
+      "type": "core"
+    },
+    {
+      "id": "privacy_policy",
+      "component_name": "PrivacyPolicyPage",
+      "title": "Политика конфиденциальности",
+      "description": "Displays the app's privacy policy in Russian: what data is stored on the device, no data collection or transfer, file access, data deletion and contact info. Reached from Settings.",
+      "type": "core"
+    }
+  ],
+  "design": {
+    "style": "editorial-light",
+    "layout": "list-first",
+    "note": "The collection screen should feel like browsing a warm, paper-like personal comic shelf, with the reader taking over the whole screen edge-to-edge for an immersive, book-like feel."
+  },
+  "images": [
+    { "id": "book_cover_1", "what": "a hand-illustrated comic book cover with bold line art and warm colors, no visible text or logos", "shape": "tall", "where": "CollectionPage sample book card" },
+    { "id": "book_cover_2", "what": "a second stylized comic cover illustration with a different color palette and scene, no text", "shape": "tall", "where": "CollectionPage sample book card" },
+    { "id": "book_cover_3", "what": "a third comic cover illustration showing an adventurous scene, no text", "shape": "tall", "where": "CollectionPage sample book card" },
+    { "id": "add_book_empty", "what": "an illustrated open book with floating pages and a small musical note, warm paper tones, no text", "shape": "square", "where": "AddBookPage empty state" }
+  ],
+  "device_features": [
+    { "id": "file_import", "page": "add_book", "package": "expo-document-picker + expo-file-system" },
+    { "id": "file_import_export", "page": "export_import", "package": "expo-document-picker + expo-file-system + react-native-share" }
+  ],
+  "not_possible": [],
+  "not_requested": []
+}
